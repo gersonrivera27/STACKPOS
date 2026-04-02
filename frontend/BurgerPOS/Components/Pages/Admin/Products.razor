@@ -11,11 +11,11 @@
 <div class="admin-container">
     <div class="admin-header">
         <div class="admin-title">
-            <h1><i class="bi bi-box-seam-fill"></i> Gestión de Productos</h1>
+            <h1><i class="bi bi-box-seam-fill"></i> Product Management</h1>
         </div>
         <div class="admin-controls">
             <button class="btn btn-primary" @onclick="ShowCreateModal">
-                <i class="bi bi-plus-lg"></i> Nuevo Producto
+                <i class="bi bi-plus-lg"></i> New Product
             </button>
         </div>
     </div>
@@ -32,12 +32,12 @@
             <table class="products-table">
                 <thead>
                     <tr>
-                        <th>Imagen</th>
-                        <th>Nombre</th>
-                        <th>Categoría</th>
-                        <th>Precio</th>
-                        <th>Estado</th>
-                        <th>Acciones</th>
+                        <th>Image</th>
+                        <th>Name</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -61,7 +61,7 @@
                             <td>€@product.Price.ToString("F2")</td>
                             <td>
                                 <span class="status-badge @(product.IsAvailable ? "active" : "inactive")">
-                                    @(product.IsAvailable ? "Activo" : "Inactivo")
+                                    @(product.IsAvailable ? "Active" : "Inactive")
                                 </span>
                             </td>
                             <td>
@@ -85,20 +85,20 @@
     <div class="modal-backdrop" @onclick="CloseModal">
         <div class="modal-content" @onclick:stopPropagation="true">
             <div class="modal-header">
-                <h2>@(isEditing ? "Editar Producto" : "Nuevo Producto")</h2>
+                <h2>@(isEditing ? "Edit Product" : "New Product")</h2>
                 <button class="close-btn" @onclick="CloseModal">✕</button>
             </div>
             <div class="modal-body">
                 <div class="form-group">
-                    <label class="form-label">Nombre</label>
+                    <label class="form-label">Name</label>
                     <input type="text" class="form-control" @bind="currentProduct.Name" />
                 </div>
                 
                 <div class="row">
                     <div class="col-6 form-group">
-                        <label class="form-label">Categoría</label>
+                        <label class="form-label">Category</label>
                         <select class="form-control" @bind="currentProduct.CategoryId">
-                            <option value="0">Seleccionar...</option>
+                            <option value="0">Select...</option>
                             @foreach (var cat in categories)
                             {
                                 <option value="@cat.Id">@cat.Name</option>
@@ -106,18 +106,18 @@
                         </select>
                     </div>
                     <div class="col-6 form-group">
-                        <label class="form-label">Precio (€)</label>
+                        <label class="form-label">Price (€)</label>
                         <input type="number" step="0.01" class="form-control" @bind="currentProduct.Price" />
                     </div>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Descripción</label>
+                    <label class="form-label">Description</label>
                     <textarea class="form-control" rows="3" @bind="currentProduct.Description"></textarea>
                 </div>
 
                 <div class="form-group">
-                    <label class="form-label">Imagen</label>
+                    <label class="form-label">Image</label>
                     <InputFile OnChange="HandleFileSelected" class="form-control" accept=".jpg,.jpeg,.png,.webp" />
                     @if (!string.IsNullOrEmpty(imagePreview))
                     {
@@ -127,13 +127,13 @@
 
                 <div class="form-group form-check">
                     <input type="checkbox" id="chkAvailable" @bind="currentProduct.IsAvailable" />
-                    <label for="chkAvailable">Producto Disponible</label>
+                    <label for="chkAvailable">Product Available</label>
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" @onclick="CloseModal">Cancelar</button>
+                <button class="btn btn-secondary" @onclick="CloseModal">Cancel</button>
                 <button class="btn btn-primary" @onclick="SaveProduct" disabled="@isSaving">
-                    @(isSaving ? "Guardando..." : "Guardar")
+                    @(isSaving ? "Saving..." : "Save")
                 </button>
             </div>
         </div>
@@ -145,17 +145,17 @@
     <div class="modal-backdrop" @onclick="CloseDeleteModal">
         <div class="modal-content" @onclick:stopPropagation="true">
             <div class="modal-header">
-                <h2>Confirmar Eliminación</h2>
+                <h2>Confirm Deletion</h2>
                 <button class="close-btn" @onclick="CloseDeleteModal">✕</button>
             </div>
             <div class="modal-body">
-                <p>¿Está seguro de querer eliminar el producto <strong>@productToDelete?.Name</strong>?</p>
-                <p class="text-muted small">El producto pasará a estado Inactivo.</p>
+                <p>Are you sure you want to delete the product <strong>@productToDelete?.Name</strong>?</p>
+                <p class="text-muted small">The product will be set to Inactive status.</p>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-secondary" @onclick="CloseDeleteModal">Cancelar</button>
+                <button class="btn btn-secondary" @onclick="CloseDeleteModal">Cancel</button>
                 <button class="btn btn-danger" @onclick="ConfirmDelete" disabled="@isDeleting">
-                    @(isDeleting ? "Eliminando..." : "Eliminar")
+                    @(isDeleting ? "Deleting..." : "Delete")
                 </button>
             </div>
         </div>
@@ -210,7 +210,7 @@
         }
     }
 
-    private string GetCategoryName(int id) => categories.FirstOrDefault(c => c.Id == id)?.Name ?? "Sin Categoría";
+    private string GetCategoryName(int id) => categories.FirstOrDefault(c => c.Id == id)?.Name ?? "No Category";
     
     // Fix image URL if relative
     private string GetImageUrl(string url)
@@ -269,13 +269,13 @@
             }
             else
             {
-                await JS.InvokeVoidAsync("alert", "Error al eliminar el producto");
+                await JS.InvokeVoidAsync("alert", "Error deleting the product");
             }
         }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error deleting product");
-            await JS.InvokeVoidAsync("alert", "Ocurrió un error al eliminar");
+            await JS.InvokeVoidAsync("alert", "An error occurred while deleting");
         }
         finally
         {
@@ -295,7 +295,7 @@
         // Limit 5MB
         if (file.Size > 5 * 1024 * 1024) 
         {
-             await JS.InvokeVoidAsync("alert", "Imagen muy grande (Max 5MB)");
+             await JS.InvokeVoidAsync("alert", "Image too large (Max 5MB)");
              return;
         }
         
@@ -348,8 +348,8 @@
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Error guardando producto");
-            await JS.InvokeVoidAsync("alert", "Error al guardar");
+            Logger.LogError(ex, "Error saving product");
+            await JS.InvokeVoidAsync("alert", "Error saving");
         }
         finally
         {

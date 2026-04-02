@@ -9,7 +9,7 @@
 @inject ILogger<Home> Logger
 @rendermode InteractiveServer
 
-<PageTitle>StackPos - Sistema de Punto de Venta</PageTitle>
+<PageTitle>StackPos - Point of Sale System</PageTitle>
 
 
 
@@ -22,25 +22,25 @@
             {
                 <div class="line-card @(line.IsActive ? "active" : "")">
                     <div class="line-header">
-                        <span class="line-id">Línea @line.Id</span>
-                        <span class="line-status">@(line.IsActive ? "OCUPADO" : "LIBRE")</span>
+                        <span class="line-id">Line @line.Id</span>
+                        <span class="line-status">@(line.IsActive ? "BUSY" : "FREE")</span>
                     </div>
                     
                     <div class="line-icon-wrapper">
                         <i class="bi bi-telephone-fill line-icon"></i>
-                        <span class="line-meta">Esperando llamada</span>
+                        <span class="line-meta">Waiting for call</span>
                     </div>
 
                     <div class="line-controls">
                         <button class="control-btn btn-delivery" 
                                 @onclick="@(() => OpenCustomerModal(line.Id, "delivery"))">
                             <i class="bi bi-car-front-fill"></i>
-                            <span>DOMICILIO</span>
+                            <span>DELIVERY</span>
                         </button>
                         <button class="control-btn btn-collection" 
                                 @onclick="@(() => OpenCustomerModal(line.Id, "collection"))">
                             <i class="bi bi-bag-fill"></i>
-                            <span>PARA LLEVAR</span>
+                            <span>TAKEAWAY</span>
                         </button>
                     </div>
                 </div>
@@ -52,28 +52,28 @@
             <button class="btn-takeaway" @onclick="@(() => Navigation.NavigateTo("/order/0/takeout/0"))">
                 <i class="bi bi-person-walking takeaway-icon"></i>
                 <span class="takeaway-text">TAKE AWAY</span>
-                <span class="takeaway-sub">Venta Rápida</span>
+                <span class="takeaway-sub">Quick Sale</span>
             </button>
 
             <div class="system-status">
                 <div class="status-row">
                     <div class="status-copy">
                         <span class="status-label">SERVER</span>
-                        <span class="status-text">@(backendConnected ? "Online" : "Sin conexión")</span>
+                        <span class="status-text">@(backendConnected ? "Online" : "Offline")</span>
                     </div>
                     <span class="status-led @(backendConnected ? "led-green" : "led-red")"></span>
                 </div>
                 <div class="status-row">
                     <div class="status-copy">
                         <span class="status-label">PRINTER</span>
-                        <span class="status-text">Lista</span>
+                        <span class="status-text">Ready</span>
                     </div>
                     <span class="status-led led-green"></span>
                 </div>
                 <div class="status-row">
                     <div class="status-copy">
                         <span class="status-label">DB SYNC</span>
-                        <span class="status-text">Actualizada</span>
+                        <span class="status-text">Updated</span>
                     </div>
                     <span class="status-led led-green"></span>
                 </div>
@@ -81,50 +81,6 @@
         </aside>
     </main>
 
-    <!-- 3. Footer -->
-    <footer class="pos-footer">
-        <div class="actions-bar">
-            <button class="action-key" @onclick="@(() => Navigation.NavigateTo("/productos"))">
-                <span class="key-hint">F1</span>
-                <span class="key-label">PRODUCTOS</span>
-            </button>
-            
-            <button class="action-key" @onclick="@(() => Navigation.NavigateTo("/ordenes"))">
-                <span class="key-hint">F2</span>
-                <span class="key-label">ÓRDENES</span>
-            </button>
-            
-            <button class="action-key" @onclick="@(() => Navigation.NavigateTo("/historial"))">
-                <span class="key-hint">F3</span>
-                <span class="key-label">HISTORIAL</span>
-            </button>
-            
-            <button class="action-key" @onclick="@(() => Navigation.NavigateTo("/mesas"))">
-                <span class="key-hint">F4</span>
-                <span class="key-label">MESAS</span>
-            </button>
-            
-            <button class="action-key" @onclick="@(() => Navigation.NavigateTo("/caja"))">
-                <span class="key-hint">F5</span>
-                <span class="key-label">CAJA</span>
-            </button>
-            
-            <button class="action-key" @onclick="@(() => Navigation.NavigateTo("/clientes"))">
-                <span class="key-hint">F6</span>
-                <span class="key-label">CLIENTES</span>
-            </button>
-            
-            <button class="action-key" @onclick="@(() => Navigation.NavigateTo("/cocina"))">
-                <span class="key-hint">F7</span>
-                <span class="key-label">COCINA</span>
-            </button>
-            
-            <button class="action-key">
-                <span class="key-hint">F8</span>
-                <span class="key-label">CONFIG</span>
-            </button>
-        </div>
-    </footer>
 </div>
 
 <!-- Customer Search Modal -->

@@ -19,31 +19,31 @@
             <li>
                 <NavLink class="navbar-item" href="/" Match="NavLinkMatch.All">
                     <i class="bi bi-house-door-fill nav-icon"></i>
-                    <span>Inicio</span>
+                    <span>Home</span>
                 </NavLink>
             </li>
             <li>
                 <NavLink class="navbar-item" href="/ordenes">
                     <i class="bi bi-clipboard-data-fill nav-icon"></i>
-                    <span>Órdenes</span>
+                    <span>Orders</span>
                 </NavLink>
             </li>
             <li>
                 <NavLink class="navbar-item" href="/cocina">
                     <i class="bi bi-fire nav-icon"></i>
-                    <span>Cocina</span>
+                    <span>Kitchen</span>
                 </NavLink>
             </li>
             <li>
                 <NavLink class="navbar-item" href="/caja">
                     <i class="bi bi-cash-stack nav-icon"></i>
-                    <span>Caja</span>
+                    <span>Cash Register</span>
                 </NavLink>
             </li>
             <li>
                 <NavLink class="navbar-item" href="/tables">
                      <i class="bi bi-grid-3x3-gap-fill nav-icon"></i>
-                    <span>Mesas</span>
+                    <span>Tables</span>
                 </NavLink>
             </li>
             <AuthorizeView Roles="admin">
@@ -62,13 +62,13 @@
                      <li>
                         <NavLink class="navbar-item" href="/admin/products" Match="NavLinkMatch.Prefix">
                             <i class="bi bi-gear-fill nav-icon"></i>
-                            <span>Admin Productos</span>
+                            <span>Admin Products</span>
                         </NavLink>
                     </li>
                     <li>
                         <NavLink class="navbar-item" href="/admin/categories" Match="NavLinkMatch.Prefix">
                             <i class="bi bi-tags-fill nav-icon"></i>
-                            <span>Admin Categorías</span>
+                            <span>Admin Categories</span>
                         </NavLink>
                     </li>
                 </Authorized>
@@ -84,13 +84,13 @@
                             <span class="user-role badge">@context.User.FindFirst(c => c.Type == System.Security.Claims.ClaimTypes.Role)?.Value</span>
                         </div>
                         <button class="mobile-logout-btn" @onclick="Logout">
-                            <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                            <i class="bi bi-box-arrow-right"></i> Log Out
                         </button>
                     </Authorized>
                 </AuthorizeView>
             </li>
         </ul>
-        
+
         @* Desktop: compact user dropdown *@
         <div class="user-dropdown-wrapper">
             <AuthorizeView>
@@ -109,7 +109,7 @@
                             </div>
                             <hr class="dropdown-divider" />
                             <button class="dropdown-logout-btn" @onclick="Logout">
-                                <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                                <i class="bi bi-box-arrow-right"></i> Log Out
                             </button>
                         </div>
                     }

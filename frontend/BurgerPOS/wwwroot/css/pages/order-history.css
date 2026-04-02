@@ -180,6 +180,11 @@
     color: white;
 }
 
+.btn-recall {
+    background: linear-gradient(145deg, #e8a020, #c9880e);
+    color: white;
+}
+
 .btn-pay {
     background: linear-gradient(145deg, #2cb665, #229954);
     color: white;

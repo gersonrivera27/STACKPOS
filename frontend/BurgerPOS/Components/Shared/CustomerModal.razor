@@ -14,7 +14,7 @@
     <div class="modal-backdrop" @onclick="HandleBackdropClick">
         <div class="modal-customer" @onclick:stopPropagation="true" @ref="modalElement">
             <div class="modal-header">
-                <h2>@(IsEditMode ? "Editar Cliente" : "Nuevo Cliente")</h2>
+                <h2>@(IsEditMode ? "Edit Customer" : "New Customer")</h2>
                 <button class="btn-close" @onclick="Cancel" type="button">×</button>
             </div>
 
@@ -23,7 +23,7 @@
                 {
                     <div class="loading-indicator">
                         <div class="spinner-small"></div>
-                        <span>Buscando cliente...</span>
+                        <span>Searching customer...</span>
                     </div>
                 }
 
@@ -37,12 +37,12 @@
                 @if (existingCustomer != null && !IsEditMode)
                 {
                     <div class="alert alert-info">
-                        <strong>Cliente encontrado:</strong> @existingCustomer.Name
+                        <strong>Customer found:</strong> @existingCustomer.Name
                         <button class="btn-link" @onclick="UseExistingCustomer" type="button">
-                            Usar este cliente
+                            Use this customer
                         </button>
                         <button class="btn-link" @onclick="CreateNew" type="button">
-                            Crear nuevo
+                            Create new
                         </button>
                     </div>
                 }
@@ -50,7 +50,7 @@
                 <form class="customer-form">
                     <!-- Teléfono -->
                     <div class="form-group">
-                        <label class="form-label required">Teléfono</label>
+                        <label class="form-label required">Phone</label>
                         <div class="input-group">
                             <input type="tel" 
                                    class="form-input" 
@@ -62,22 +62,22 @@
                                 <button class="btn-search" 
                                         @onclick="SearchByPhone" 
                                         type="button">
-                                    🔍 Buscar
+                                    🔍 Search
                                 </button>
                             }
                             @if (isSearching)
                             {
                                 <button class="btn-search" type="button" disabled>
-                                    🔄 Buscando...
+                                    🔄 Searching...
                                 </button>
                             }
                         </div>
-                        <small class="form-hint">Ingresa al menos 9 dígitos y haz clic en Buscar</small>
+                        <small class="form-hint">Enter at least 9 digits and click Search</small>
                     </div>
 
                     <!-- Nombre -->
                     <div class="form-group">
-                        <label class="form-label required">Nombre Completo</label>
+                        <label class="form-label required">Full Name</label>
                         <input type="text" 
                                class="form-input" 
                                @bind="name" 
@@ -90,12 +90,12 @@
                         <input type="email" 
                                class="form-input" 
                                @bind="email" 
-                               placeholder="cliente@ejemplo.com" />
+                               placeholder="customer@example.com" />
                     </div>
 
                     <!-- Eircode Lookup -->
                     <div class="form-group">
-                        <label class="form-label">Eircode (Código Postal Irlandés)</label>
+                        <label class="form-label">Eircode (Irish Postal Code)</label>
                         <div class="input-group">
                             <input type="text"
                                    class="form-input"
@@ -111,38 +111,38 @@
                                 @if (isGeocodingEircode)
                                 {
                                     <span class="spinner-small"></span>
-                                    <span>Buscando...</span>
+                                    <span>Searching...</span>
                                 }
                                 else
                                 {
-                                    <span>🔍 Buscar Dirección</span>
+                                    <span>🔍 Search Address</span>
                                 }
                             </button>
                         </div>
-                        <small class="form-hint">Ingresa el Eircode y haz clic en "Buscar Dirección" para autocompletar</small>
+                        <small class="form-hint">Enter the Eircode and click "Search Address" to autocomplete</small>
                     </div>
 
                     <!-- Address Autocomplete (Fallback) -->
                     <div class="form-group">
-                        <label class="form-label">O busca la dirección manualmente</label>
+                        <label class="form-label">Or search address manually</label>
                         <div class="input-group">
                             <span class="input-icon">📍</span>
                             <input type="text"
                                    id="address-autocomplete-input"
                                    class="form-input with-icon"
-                                   placeholder="Empieza a escribir la dirección..."
+                                   placeholder="Start typing the address..."
                                    @ref="autocompleteInput" />
                             @if (hasAddress)
                             {
                                 <span class="address-check">✓</span>
                             }
                         </div>
-                        <small class="form-hint">Empieza a escribir para ver sugerencias de direcciones en Irlanda</small>
+                        <small class="form-hint">Start typing to see address suggestions in Ireland</small>
                     </div>
 
                     <!-- Dirección Línea 1 -->
                     <div class="form-group">
-                        <label class="form-label">Dirección (Calle y Número)</label>
+                        <label class="form-label">Address (Street and Number)</label>
                         <input type="text"
                                id="addressInput"
                                class="form-input"
@@ -152,7 +152,7 @@
 
                     <!-- Dirección Línea 2 -->
                     <div class="form-group">
-                        <label class="form-label">Apartamento / Piso (opcional)</label>
+                        <label class="form-label">Apartment / Floor (optional)</label>
                         <input type="text" 
                                class="form-input" 
                                @bind="addressLine2" 
@@ -162,7 +162,7 @@
                     <!-- Ciudad, County -->
                     <div class="form-row">
                         <div class="form-group">
-                            <label class="form-label">Ciudad</label>
+                            <label class="form-label">City</label>
                             <input type="text"
                                    class="form-input"
                                    @bind="city"
@@ -180,11 +180,11 @@
 
                     <!-- Notas -->
                     <div class="form-group">
-                        <label class="form-label">Notas</label>
+                        <label class="form-label">Notes</label>
                         <textarea class="form-textarea" 
                                   @bind="notes" 
                                   rows="3"
-                                  placeholder="Instrucciones especiales, referencias, etc."></textarea>
+                                  placeholder="Special instructions, references, etc."></textarea>
                     </div>
 
                     <!-- Map Preview -->
@@ -192,9 +192,9 @@
                     {
                         <div class="map-preview-container">
                             <div class="map-preview-header">
-                                <span>📍 Ubicación del Cliente</span>
+                                <span>📍 Customer Location</span>
                                 <button class="btn-link" @onclick="ClearAddress" type="button">
-                                    🗑️ Limpiar Dirección
+                                    🗑️ Clear Address
                                 </button>
                             </div>
                             <div id="map-preview" class="map-preview"></div>
@@ -202,7 +202,7 @@
                                 <small>Powered by Google Maps</small>
                             </div>
                             <div class="location-details">
-                                <small>Coordenadas: @latitude.Value.ToString("F6"), @longitude.Value.ToString("F6")</small>
+                                <small>Coordinates: @latitude.Value.ToString("F6"), @longitude.Value.ToString("F6")</small>
                             </div>
                         </div>
                     }
@@ -211,13 +211,13 @@
 
             <div class="modal-footer">
                 <button class="btn btn-secondary" @onclick="Cancel" type="button">
-                    Cancelar
+                    Cancel
                 </button>
                 <button class="btn btn-primary" 
                         @onclick="SaveCustomer" 
                         type="button"
                         disabled="@(!IsValid() || isSaving)">
-                    @(isSaving ? "Guardando..." : "Guardar")
+                    @(isSaving ? "Saving..." : "Save")
                 </button>
             </div>
         </div>
@@ -395,7 +395,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error procesando lugar seleccionado");
-            errorMessage = "Error al procesar la dirección seleccionada";
+            errorMessage = "Error processing the selected address";
             StateHasChanged();
         }
     }
@@ -431,7 +431,7 @@
     {
         if (string.IsNullOrWhiteSpace(eircode))
         {
-            errorMessage = "Por favor ingresa un Eircode";
+            errorMessage = "Please enter an Eircode";
             return;
         }
 
@@ -447,7 +447,7 @@
 
             if (result == null)
             {
-                errorMessage = "Error al buscar el Eircode. Por favor intenta de nuevo.";
+                errorMessage = "Error searching the Eircode. Please try again.";
                 isGeocodingEircode = false;
                 StateHasChanged();
                 return;
@@ -505,7 +505,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error geocoding Eircode");
-            errorMessage = "Error al buscar el Eircode: " + ex.Message;
+            errorMessage = "Error searching the Eircode: " + ex.Message;
         }
         finally
         {
@@ -561,7 +561,7 @@
     {
         if (string.IsNullOrWhiteSpace(phone) || phone.Length < 9)
         {
-            errorMessage = "El teléfono debe tener al menos 9 dígitos";
+            errorMessage = "The phone must have at least 9 digits";
             return;
         }
 
@@ -588,7 +588,7 @@
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error buscando cliente");
-            errorMessage = "Error al buscar cliente: " + ex.Message;
+            errorMessage = "Error searching customer: " + ex.Message;
         }
         finally
         {
@@ -653,13 +653,13 @@
             }
             else
             {
-                errorMessage = "Error al guardar el cliente";
+                errorMessage = "Error saving the customer";
             }
         }
         catch (Exception ex)
         {
             Logger.LogError(ex, "Error guardando cliente");
-            errorMessage = "Error al guardar: " + ex.Message;
+            errorMessage = "Error saving: " + ex.Message;
         }
         finally
         {

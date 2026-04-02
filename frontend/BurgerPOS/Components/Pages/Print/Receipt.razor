@@ -11,11 +11,11 @@
 {
     @if (isLoading)
     {
-        <div class="text-center" style="padding: 20px;">Cargando recibo...</div>
+        <div class="text-center" style="padding: 20px;">Loading receipt...</div>
     }
     else
     {
-        <div class="text-center" style="padding: 20px;">Orden no encontrada</div>
+        <div class="text-center" style="padding: 20px;">Order not found</div>
     }
 }
 else
@@ -35,21 +35,21 @@ else
         <!-- Order Info -->
         <div class="info">
             <div class="row">
-                <span>Orden:</span>
+                <span>Order:</span>
                 <span class="bold">#@order.OrderNumber</span>
             </div>
             <div class="row">
-                <span>Fecha:</span>
+                <span>Date:</span>
                 <span>@order.CreatedAt.ToString("dd/MM/yyyy HH:mm")</span>
             </div>
             <div class="row">
-                <span>Tipo:</span>
+                <span>Type:</span>
                 <span class="uppercase">@order.OrderType</span>
             </div>
             @if (!string.IsNullOrEmpty(order.CustomerName))
             {
                 <div class="row">
-                    <span>Cliente:</span>
+                    <span>Customer:</span>
                     <span>@order.CustomerName</span>
                 </div>
             }
@@ -64,8 +64,8 @@ else
                 <table class="w-100">
                     <thead>
                         <tr>
-                            <th class="text-left">Cant</th>
-                            <th class="text-left">Prod</th>
+                            <th class="text-left">Qty</th>
+                            <th class="text-left">Item</th>
                             <th class="text-right">Total</th>
                         </tr>
                     </thead>
@@ -107,7 +107,7 @@ else
                 <span>€@order.Subtotal.ToString("F2")</span>
             </div>
             <div class="row">
-                <span>IVA (13.5%):</span>
+                <span>VAT (13.5%):</span>
                 <span>€@order.Tax.ToString("F2")</span>
             </div>
             <div class="row bold" style="font-size: 1.2em; margin-top: 5px;">
@@ -122,15 +122,15 @@ else
         {
             <div class="payment-info">
                  <div class="row">
-                    <span>Pago (@GetPaymentMethod(payment.PaymentType)):</span>
+                    <span>Payment (@GetPaymentMethod(payment.PaymentType)):</span>
                     <span>€@payment.TotalAmount.ToString("F2")</span>
                 </div>
                  <div class="row">
-                    <span>Entregado:</span>
+                    <span>Tendered:</span>
                     <span>€@((payment.CashAmount + payment.CardAmount).ToString("F2"))</span>
                 </div>
                  <div class="row">
-                    <span>Cambio:</span>
+                    <span>Change:</span>
                     <span>€@payment.ChangeAmount.ToString("F2")</span>
                 </div>
             </div>
@@ -148,8 +148,8 @@ else
                 }
             </div>
 
-            <p>*** GRACIAS POR SU VISITA ***</p>
-            <p>Síguenos en Instagram @@StackPos</p>
+            <p>*** THANK YOU FOR YOUR VISIT ***</p>
+            <p>Follow us on Instagram @@StackPos</p>
             <br />
             <p style="font-size: 0.8em;">Powered by StackPos</p>
         </div>
@@ -225,8 +225,8 @@ else
     {
         return method switch 
         {
-            "cash" => "EFECTIVO",
-            "card" => "TARJETA",
+            "cash" => "CASH",
+            "card" => "CARD",
             _ => method.ToUpper()
         };
     }

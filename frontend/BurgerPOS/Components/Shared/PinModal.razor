@@ -5,7 +5,7 @@
 <div class="pin-modal-overlay">
     <div class="pin-modal-content">
         <div class="modal-header">
-            <h3>@(selectedUser == null ? "Seleccionar Mesero" : "Ingresar PIN")</h3>
+            <h3>@(selectedUser == null ? "Select Waiter" : "Enter PIN")</h3>
             <button class="close-btn" @onclick="Cancel">✕</button>
         </div>
 
@@ -20,7 +20,7 @@
                 <div class="users-grid">
                     @if (isLoadingUsers)
                     {
-                        <div>Cargando usuarios...</div>
+                        <div>Loading users...</div>
                     }
                     else
                     {
@@ -39,7 +39,7 @@
                 <div class="pin-entry-section">
                     <div class="selected-user-display" @onclick="DeselectUser">
                         <span>👤 @selectedUser.FullName</span>
-                        <small>(Cambiar)</small>
+                        <small>(Change)</small>
                     </div>
 
                     <div class="pin-display">
@@ -204,7 +204,7 @@
         }
         else
         {
-            errorMessage = "PIN Incorrecto";
+            errorMessage = "Incorrect PIN";
             pinInput = "";
         }
     }

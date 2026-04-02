@@ -9,7 +9,7 @@
 @implements IDisposable
 
 <div class="pos-layout kitchen-layout">
-    <!-- Header compartido pero adaptado -->
+    <!-- Shared header adapted for kitchen -->
     <header class="pos-header">
         <div class="brand kitchen-brand">
             <div class="kitchen-brand-mark">
@@ -21,16 +21,16 @@
         <div class="header-info">
             <div class="info-pill @(ordersPending.Count > 5 ? "badge-danger" : "")">
                 <i class="bi bi-bell-fill icon"></i>
-                <span class="text">Pendientes: <strong>@ordersPending.Count</strong></span>
+                <span class="text">Pending: <strong>@ordersPending.Count</strong></span>
             </div>
             <div class="info-pill">
                 <i class="bi bi-fire icon"></i>
-                <span class="text">Preparando: <strong>@ordersPreparing.Count</strong></span>
+                <span class="text">Preparing: <strong>@ordersPreparing.Count</strong></span>
             </div>
         </div>
 
         <div class="kitchen-header-actions">
-             <span class="kitchen-updated">Actualizado: @lastUpdated.ToString("HH:mm:ss")</span>
+             <span class="kitchen-updated">Updated: @lastUpdated.ToString("HH:mm:ss")</span>
             <button class="btn-logout kitchen-home-btn" @onclick="GoHome">
                 <i class="bi bi-house-door-fill"></i> HOME
             </button>
@@ -43,16 +43,16 @@
         {
             <div class="kitchen-loading">
                 <div class="spinner"></div>
-                <p>Cargando órdenes...</p>
+                <p>Loading orders...</p>
             </div>
         }
         else
         {
             <div class="kitchen-board">
-                <!-- Columna Pendientes -->
+                <!-- Pending Column -->
                 <div class="kanban-column pending-col">
                     <div class="column-header">
-                        <h2><i class="bi bi-hourglass-split"></i> PENDIENTES</h2>
+                        <h2><i class="bi bi-hourglass-split"></i> PENDING</h2>
                     </div>
                     <div class="column-content">
                         @if (ordersPending.Any())
@@ -101,9 +101,9 @@
                                     </div>
                                     <div class="card-actions">
                                         <button class="btn-action start" @onclick="@(() => UpdateStatus(order.Id, "preparing"))">
-                                            <i class="bi bi-play-circle-fill"></i> EMPEZAR
+                                            <i class="bi bi-play-circle-fill"></i> START
                                         </button>
-                                        <button class="btn-action print" title="Imprimir Comanda" @onclick="@(async () => await JSRuntime.InvokeVoidAsync("open", $"/print/receipt/{order.Id}", "_blank"))">
+                                        <button class="btn-action print" title="Print Order" @onclick="@(async () => await JSRuntime.InvokeVoidAsync("open", $"/print/receipt/{order.Id}", "_blank"))">
                                             <i class="bi bi-printer-fill"></i>
                                         </button>
                                     </div>
@@ -114,16 +114,16 @@
                         {
                             <div class="empty-state">
                                 <i class="bi bi-check-circle"></i>
-                                <p>No hay órdenes pendientes</p>
+                                <p>No pending orders</p>
                             </div>
                         }
                     </div>
                 </div>
 
-                <!-- Columna En Preparación -->
+                <!-- Preparing Column -->
                 <div class="kanban-column preparing-col">
                     <div class="column-header">
-                        <h2><i class="bi bi-fire"></i> EN PREPARACIÓN</h2>
+                        <h2><i class="bi bi-fire"></i> PREPARING</h2>
                     </div>
                     <div class="column-content">
                         @if (ordersPreparing.Any())
@@ -166,9 +166,9 @@
                                     </div>
                                     <div class="card-actions">
                                         <button class="btn-action finish" @onclick="@(() => UpdateStatus(order.Id, "ready"))">
-                                            <i class="bi bi-check2-circle"></i> LISTO
+                                            <i class="bi bi-check2-circle"></i> READY
                                         </button>
-                                        <button class="btn-action print" title="Imprimir Comanda" @onclick="@(async () => await JSRuntime.InvokeVoidAsync("open", $"/print/receipt/{order.Id}", "_blank"))">
+                                        <button class="btn-action print" title="Print Order" @onclick="@(async () => await JSRuntime.InvokeVoidAsync("open", $"/print/receipt/{order.Id}", "_blank"))">
                                             <i class="bi bi-printer-fill"></i>
                                         </button>
                                     </div>
@@ -179,16 +179,16 @@
                         {
                             <div class="empty-state">
                                 <i class="bi bi-fire"></i>
-                                <p>Nada en preparación</p>
+                                <p>Nothing being prepared</p>
                             </div>
                         }
                     </div>
                 </div>
                 
-                <!-- Columna Listos (completados en cocina, pendientes de pago) -->
+                <!-- Ready Column (completed in kitchen, pending payment) -->
                 <div class="kanban-column completed-col">
                     <div class="column-header">
-                        <h2><i class="bi bi-check2-square"></i> LISTOS (@ordersCompleted.Count)</h2>
+                        <h2><i class="bi bi-check2-square"></i> READY (@ordersCompleted.Count)</h2>
                     </div>
                     <div class="column-content">
                         @if (ordersCompleted.Any())
@@ -199,7 +199,7 @@
                                     <div class="card-header">
                                         <span class="order-id">#@order.OrderNumber</span>
                                         <span class="order-time ready-time">
-                                            Listo: @(order.CompletedAt?.ToString("HH:mm") ?? "-")
+                                        Ready: @(order.CompletedAt?.ToString("HH:mm") ?? "-")
                                         </span>
                                     </div>
                                     <div class="card-type">
@@ -207,7 +207,7 @@
                                     </div>
                                     <div class="card-actions">
                                         <button class="btn-action undo" @onclick="@(() => UpdateStatus(order.Id, "preparing"))">
-                                            <i class="bi bi-arrow-counterclockwise"></i> DESHACER
+                                            <i class="bi bi-arrow-counterclockwise"></i> UNDO
                                         </button>
                                         @if (!IsPaid(order))
                                         {
@@ -365,10 +365,10 @@
     {
         return type switch
         {
-            "dine_in" => "MESA",
-            "takeout" => "LLEVAR",
-            "collection" => "RECOGER",
-            "delivery" => "DOMICILIO",
+            "dine_in" => "DINE IN",
+            "takeout" => "TAKEOUT",
+            "collection" => "COLLECTION",
+            "delivery" => "DELIVERY",
             _ => type.ToUpper()
         };
     }

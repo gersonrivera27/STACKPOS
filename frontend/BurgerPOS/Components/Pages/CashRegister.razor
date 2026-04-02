@@ -20,14 +20,14 @@
              {
                 <div class="info-pill cash-pill open">
                     <i class="bi bi-unlock-fill icon"></i>
-                    <span class="text">SESIÓN ABIERTA</span>
+                    <span class="text">SESSION OPEN</span>
                 </div>
              }
              else
              {
                 <div class="info-pill cash-pill closed">
                     <i class="bi bi-lock-fill icon"></i>
-                    <span class="text">SESIÓN CERRADA</span>
+                    <span class="text">SESSION CLOSED</span>
                 </div>
              }
         </div>
@@ -42,7 +42,7 @@
         {
             <div class="loading-container">
                 <div class="spinner"></div>
-                <p>Cargando información de caja...</p>
+                <p>Loading cash register info...</p>
             </div>
         }
         else if (activeSession == null)
@@ -51,8 +51,8 @@
                 <div class="open-card">
                     <div class="open-card-header">
                         <i class="bi bi-cash-coin"></i>
-                        <h2>APERTURA DE CAJA</h2>
-                        <p class="text-muted">Ingresa el fondo inicial para comenzar a operar.</p>
+                        <h2>OPEN CASH REGISTER</h2>
+                        <p class="text-muted">Enter the opening balance to start operating.</p>
                     </div>
 
                     <div class="input-group">
@@ -77,8 +77,8 @@
                     }
 
                     <button class="btn-large btn-open" @onclick="OpenSession" disabled="@isSubmitting">
-                        @if (isSubmitting) { <span><i class="bi bi-hourglass-split"></i> ABRIENDO...</span> }
-                        else { <span><i class="bi bi-check-lg"></i> ABRIR CAJA</span> }
+                        @if (isSubmitting) { <span><i class="bi bi-hourglass-split"></i> OPENING...</span> }
+                        else { <span><i class="bi bi-check-lg"></i> OPEN REGISTER</span> }
                     </button>
                 </div>
             </div>
@@ -92,47 +92,47 @@
                         <div class="info-card status">
                             <div class="icon"><i class="bi bi-check-circle-fill"></i></div>
                             <div class="details">
-                                <span class="label">ESTADO</span>
-                                <span class="value" style="color: var(--success-color);">ABIERTA</span>
+                                <span class="label">STATUS</span>
+                                <span class="value" style="color: var(--success-color);">OPEN</span>
                             </div>
                         </div>
                         <div class="info-card time">
                             <div class="icon"><i class="bi bi-clock-fill"></i></div>
                             <div class="details">
-                                <span class="label">APERTURA</span>
+                                <span class="label">OPENED</span>
                                 <span class="value">@activeSession.OpenedAt.ToString("HH:mm")</span>
                             </div>
                         </div>
                         <div class="info-card initial">
                             <div class="icon"><i class="bi bi-wallet-fill"></i></div>
                             <div class="details">
-                                <span class="label">FONDO INICIAL</span>
+                                <span class="label">OPENING BALANCE</span>
                                 <span class="value">€@activeSession.OpeningAmount.ToString("F2")</span>
                             </div>
                         </div>
                     </div>
 
                     <div class="sales-card">
-                        <h3 class="section-title"><i class="bi bi-graph-up"></i> RESUMEN DE VENTAS</h3>
+                        <h3 class="section-title"><i class="bi bi-graph-up"></i> SALES SUMMARY</h3>
                         <div class="summary-grid">
                             <div class="summary-item total">
-                                <span class="label">TOTAL VENTAS</span>
+                                <span class="label">TOTAL SALES</span>
                                 <span class="value">€@activeSession.TotalSales.ToString("F2")</span>
                             </div>
                             <div class="summary-item cash">
-                                <span class="label">EFECTIVO</span>
+                                <span class="label">CASH</span>
                                 <span class="value">€@activeSession.TotalCashSales.ToString("F2")</span>
                             </div>
                             <div class="summary-item card">
-                                <span class="label">TARJETA</span>
+                                <span class="label">CARD</span>
                                 <span class="value">€@activeSession.TotalCardSales.ToString("F2")</span>
                             </div>
                             <div class="summary-item tips">
-                                <span class="label">PROPINAS</span>
+                                <span class="label">TIPS</span>
                                 <span class="value">€@activeSession.TotalTips.ToString("F2")</span>
                             </div>
                             <div class="summary-item">
-                                <span class="label">ÓRDENES</span>
+                                <span class="label">ORDERS</span>
                                 <span class="value">@activeSession.OrdersCount</span>
                             </div>
                         </div>
@@ -143,12 +143,12 @@
                 <div class="actions-panel">
                     <div class="action-card">
                         <h3 class="section-title section-title-danger">
-                            <i class="bi bi-lock-fill"></i> CIERRE DE CAJA
+                            <i class="bi bi-lock-fill"></i> CASH REGISTER CLOSE
                         </h3>
                         
                         <div class="close-form">
                             <div class="input-group">
-                                <label>Efectivo en Caja (Contado)</label>
+                                <label>Cash in Register (Counted)</label>
                                 <div class="currency-input">
                                     <span class="currency-symbol">€</span>
                                     <input type="number" @bind="closingAmount" step="0.01" min="0" />
@@ -160,15 +160,15 @@
                                 var diff = CalculateDifference();
                                 <div class="difference-box">
                                     <div class="diff-row">
-                                        <span>Esperado (Inicio + Ventas Eff):</span>
+                                        <span>Expected (Opening + Cash Sales):</span>
                                         <strong>€@GetExpectedCash().ToString("F2")</strong>
                                     </div>
                                      <div class="diff-row">
-                                        <span>Contado:</span>
+                                        <span>Counted:</span>
                                         <strong>€@closingAmount.ToString("F2")</strong>
                                     </div>
                                     <div class="diff-row result">
-                                        <span>@(diff >= 0 ? "Sobrante" : "Faltante"):</span>
+                                        <span>@(diff >= 0 ? "Surplus" : "Shortage"):</span>
                                         <span class="@(diff >= 0 ? "diff-positive" : "diff-negative")">
                                             €@Math.Abs(diff).ToString("F2")
                                         </span>
@@ -184,20 +184,20 @@
                             }
 
                             <button class="btn-large btn-close" @onclick="CloseSession" disabled="@(isSubmitting || closingAmount <= 0)">
-                                @(isSubmitting ? "CERRANDO..." : "CERRAR TURNOS")
+                                @(isSubmitting ? "CLOSING..." : "CLOSE SHIFT")
                             </button>
                         </div>
                     </div>
 
                     <div class="action-card history-card">
-                        <h3 class="section-title"><i class="bi bi-clock-history"></i> HISTORIAL RECIENTE</h3>
+                        <h3 class="section-title"><i class="bi bi-clock-history"></i> RECENT HISTORY</h3>
                         <div class="table-container">
                             <table class="history-table">
                                 <thead>
                                     <tr>
-                                        <th>Fecha</th>
-                                        <th>Ventas</th>
-                                        <th>Estado</th>
+                                        <th>Date</th>
+                                        <th>Sales</th>
+                                        <th>Status</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -213,7 +213,7 @@
                                                 <td>€@session.TotalSales.ToString("F2")</td>
                                                 <td>
                                                     <span class="badge-status @(session.Status == "open" ? "open" : "closed")">
-                                                        @(session.Status == "open" ? "ACTIVO" : "CERRADO")
+                                                        @(session.Status == "open" ? "ACTIVE" : "CLOSED")
                                                     </span>
                                                 </td>
                                             </tr>
@@ -221,7 +221,7 @@
                                     }
                                     else
                                     {
-                                        <tr><td colspan="3" class="text-center text-muted">Sin historial</td></tr>
+                                        <tr><td colspan="3" class="text-center text-muted">No history</td></tr>
                                     }
                                 </tbody>
                             </table>
@@ -269,7 +269,7 @@
     {
         if (openingAmount < 0)
         {
-            errorMessage = "El monto inicial no puede ser negativo";
+            errorMessage = "Opening amount cannot be negative";
             return;
         }
 
@@ -292,7 +292,7 @@
             }
             else
             {
-                errorMessage = "Error al abrir la caja";
+                errorMessage = "Error opening the cash register";
             }
         }
         catch (Exception ex)
@@ -310,7 +310,7 @@
     {
         if (activeSession == null || closingAmount <= 0)
         {
-            errorMessage = "Ingresa el monto de cierre";
+            errorMessage = "Enter the closing amount";
             return;
         }
 
@@ -333,7 +333,7 @@
             }
             else
             {
-                errorMessage = "Error al cerrar la caja";
+                errorMessage = "Error closing the cash register";
             }
         }
         catch (Exception ex)

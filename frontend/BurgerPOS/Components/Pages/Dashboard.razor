@@ -12,13 +12,13 @@
     <!-- Header -->
     <div class="dashboard-header">
         <div class="dashboard-title">
-            <h1><i class="bi bi-graph-up-arrow"></i> Reporte de Ventas</h1>
+            <h1><i class="bi bi-graph-up-arrow"></i> Sales Report</h1>
         </div>
         <div class="date-controls">
             <button class="btn btn-secondary" @onclick="PreviousDay"><i class="bi bi-chevron-left"></i></button>
             <input type="date" class="date-input" value="@selectedDate.ToString("yyyy-MM-dd")" @onchange="OnDateChanged" />
             <button class="btn btn-secondary" @onclick="NextDay" disabled="@(selectedDate.Date >= DateTime.Today)"><i class="bi bi-chevron-right"></i></button>
-            <button class="btn btn-primary" @onclick="LoadToday">Hoy</button>
+            <button class="btn btn-primary" @onclick="LoadToday">Today</button>
         </div>
     </div>
 
@@ -26,7 +26,7 @@
     {
         <div class="loading-container dashboard-loading">
             <div class="spinner-border text-primary" role="status">
-                <span class="visually-hidden">Cargando...</span>
+                <span class="visually-hidden">Loading...</span>
             </div>
         </div>
     }
@@ -37,7 +37,7 @@
             <div class="stat-card">
                 <div class="stat-icon sales"><i class="bi bi-currency-euro"></i></div>
                 <div class="stat-info">
-                    <h3>Venta Total</h3>
+                    <h3>Total Sales</h3>
                     <div class="stat-value">€@dailySales.Summary.TotalSales.ToString("F2")</div>
                 </div>
             </div>
@@ -45,7 +45,7 @@
             <div class="stat-card">
                 <div class="stat-icon orders"><i class="bi bi-receipt"></i></div>
                 <div class="stat-info">
-                    <h3>Órdenes</h3>
+                    <h3>Orders</h3>
                     <div class="stat-value">@dailySales.Summary.TotalOrders</div>
                 </div>
             </div>
@@ -53,7 +53,7 @@
             <div class="stat-card">
                 <div class="stat-icon ticket"><i class="bi bi-calculator"></i></div>
                 <div class="stat-info">
-                    <h3>Ticket Promedio</h3>
+                    <h3>Average Ticket</h3>
                     <div class="stat-value">€@dailySales.Summary.AverageTicket.ToString("F2")</div>
                 </div>
             </div>
@@ -61,7 +61,7 @@
             <div class="stat-card">
                  <div class="stat-icon cancel"><i class="bi bi-x-circle"></i></div>
                  <div class="stat-info">
-                    <h3>Canceladas</h3>
+                    <h3>Cancelled</h3>
                     <div class="stat-value stat-value-cancel">@dailySales.Summary.CancelledOrders</div>
                  </div>
             </div>
@@ -72,14 +72,14 @@
             <!-- Top Products -->
             <div class="chart-card">
                 <div class="chart-header">
-                    <h2><i class="bi bi-stars"></i> Productos Más Vendidos</h2>
+                    <h2><i class="bi bi-stars"></i> Top Selling Products</h2>
                 </div>
                 
                 @if (topProducts != null && topProducts.TopProducts.Any())
                 {
                     <div class="progress-list">
                         @{
-                            var maxQty = topProducts.TopProducts.Max(p => p.TotalQuantity); // Para calcular porcentaje
+                            var maxQty = topProducts.TopProducts.Max(p => p.TotalQuantity); // To calculate percentage
                             if(maxQty == 0) maxQty=1;
                         }
                         
@@ -91,7 +91,7 @@
                             <div class="progress-item">
                                 <div class="progress-info">
                                     <span>@prod.Name</span>
-                                    <span>@prod.TotalQuantity uds</span>
+                                    <span>@prod.TotalQuantity units</span>
                                 </div>
                                 <div class="progress-meta">
                                     @prod.Category • €@prod.TotalRevenue.ToString("F2")
@@ -107,7 +107,7 @@
                 {
                     <div class="empty-state">
                         <i class="bi bi-basket"></i>
-                        <p>No hay datos de productos hoy</p>
+                        <p>No product data for today</p>
                     </div>
                 }
             </div>
@@ -115,7 +115,7 @@
             <!-- Sales By Type -->
             <div class="chart-card">
                 <div class="chart-header">
-                    <h2><i class="bi bi-bar-chart-fill"></i> Por Tipo de Orden</h2>
+                    <h2><i class="bi bi-bar-chart-fill"></i> By Order Type</h2>
                 </div>
                 
                 @if (dailySales.ByOrderType.Any())
@@ -129,9 +129,9 @@
                         @foreach (var type in dailySales.ByOrderType)
                         {
                             var typeName = type.OrderType switch {
-                                "delivery" => "Domicilio",
-                                "takeout" => "Para Llevar",
-                                "dine_in" => "Mesa",
+                                "delivery" => "Delivery",
+                                "takeout" => "Takeout",
+                                "dine_in" => "Dine In",
                                 _ => type.OrderType
                             };
                             
@@ -153,7 +153,7 @@
                                     <span class="type-total">€@type.Total.ToString("F2")</span>
                                 </div>
                                 <div class="progress-meta progress-meta-type">
-                                    @type.Count órdenes
+                                    @type.Count orders
                                 </div>
                              </div>
                         }
@@ -163,7 +163,7 @@
                 {
                      <div class="empty-state">
                         <i class="bi bi-pie-chart"></i>
-                        <p>No hay ventas registradas</p>
+                        <p>No sales recorded</p>
                     </div>
                 }
             </div>
@@ -230,7 +230,7 @@
         }
         catch (Exception ex)
         {
-            Logger.LogError(ex, "Error cargando dashboard");
+            Logger.LogError(ex, "Error loading dashboard");
         }
         finally
         {

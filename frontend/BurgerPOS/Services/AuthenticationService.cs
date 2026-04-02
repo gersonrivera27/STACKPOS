@@ -112,8 +112,9 @@ public class AuthenticationService
             // /users-public devuelve solo id + full_name, sin necesidad de token
             return await _httpClient.GetFromJsonAsync<List<User>>("/api/auth/users-public") ?? new List<User>();
         }
-        catch
+        catch (Exception ex)
         {
+            _logger.LogError(ex, "GetUsersForLoginAsync fallido por excepcion");
             return new List<User>();
         }
     }

@@ -14,33 +14,33 @@
     <div class="history-top-bar">
         <div class="filter-group">
             <div class="filter-item">
-                <label>BUSCAR ORDEN #</label>
+                <label>SEARCH ORDER #</label>
                 <input type="text" placeholder="ID..." @bind="searchId" @bind:event="oninput" />
             </div>
             <div class="filter-item">
-                <label>TELÉFONO</label>
+                <label>PHONE</label>
                 <input type="text" placeholder="08..." @bind="searchPhone" @bind:event="oninput" />
             </div>
             <div class="filter-item">
-                <label>ESTADO</label>
+                <label>STATUS</label>
                 <select @bind="filterStatus">
-                    <option value="">TODOS</option>
-                    <option value="pending">PENDIENTE</option>
-                    <option value="preparing">PREPARANDO</option>
-                    <option value="ready">LISTO (COCINA)</option>
-                    <option value="completed">PAGADO</option>
-                    <option value="cancelled">CANCELADO</option>
+                    <option value="">ALL</option>
+                    <option value="pending">PENDING</option>
+                    <option value="preparing">PREPARING</option>
+                    <option value="ready">READY (KITCHEN)</option>
+                    <option value="completed">PAID</option>
+                    <option value="cancelled">CANCELLED</option>
                 </select>
             </div>
             <button class="btn-search" @onclick="LoadOrders">
-                🔍 BUSCAR
+                🔍 SEARCH
             </button>
             
             @if (isAdmin)
             {
                 <div class="filter-item checkbox-item">
                     <input type="checkbox" id="chkHistory" @bind="showHistory" />
-                    <label for="chkHistory">VER HISTORIAL COMPLETO</label>
+                    <label for="chkHistory">VIEW FULL HISTORY</label>
                 </div>
             }
         </div>
@@ -76,19 +76,26 @@
                 </div>
                 
                 <button class="btn-action btn-print" @onclick="PrintTicket">
-                    🖨️ IMPRIMIR
+                    🖨️ PRINT
                 </button>
-                
-                @if (!IsPaid(selectedOrder) && selectedOrder.Status != "cancelled")
+
+                @if (selectedOrder.Status != "cancelled")
                 {
-                    <button class="btn-action btn-pay" @onclick="OpenPaymentModal">
-                        💰 PAGAR
+                    <button class="btn-action btn-recall" @onclick="RecallOrder">
+                        ✏️ RECALL
                     </button>
+                    
+                    @if (!IsPaid(selectedOrder))
+                    {
+                        <button class="btn-action btn-pay" @onclick="OpenPaymentModal">
+                            💰 PAY
+                        </button>
+                    }
                 }
             }
             
             <button class="btn-action btn-close" @onclick="GoHome">
-                ✕ SALIR
+                ✕ EXIT
             </button>
         </div>
     </div>
@@ -112,15 +119,15 @@
 
                     <div class="receipt-meta">
                         <div class="meta-row">
-                            <span>ORDEN</span>
+                            <span>ORDER</span>
                             <strong>#@selectedOrder.OrderNumber</strong>
                         </div>
                         <div class="meta-row">
-                            <span>FECHA</span>
+                            <span>DATE</span>
                             <strong>@selectedOrder.CreatedAt.ToString("dd/MM/yyyy HH:mm")</strong>
                         </div>
                         <div class="meta-row">
-                            <span>CLIENTE</span>
+                            <span>CUSTOMER</span>
                             <strong>@selectedOrder.CustomerName</strong>
                         </div>
                     </div>
@@ -130,7 +137,7 @@
                             <thead>
                                 <tr>
                                     <th class="col-qty">QTY</th>
-                                    <th class="col-desc">DESCRIPCIÓN</th>
+                                    <th class="col-desc">DESCRIPTION</th>
                                     <th class="col-price">AMT</th>
                                 </tr>
                             </thead>
@@ -172,7 +179,7 @@
                                 {
                                     <tr>
                                         <td colspan="3" class="receipt-loading">
-                                            Cargando detalles...
+                                            Loading details...
                                         </td>
                                     </tr>
                                 }
@@ -193,7 +200,7 @@
                             <span>TOTAL</span>
                             <span>@selectedOrder.Total.ToString("F2")</span>
                         </div>
-                        <p class="receipt-thankyou">Gracias por su compra</p>
+                        <p class="receipt-thankyou">Thank you for your purchase</p>
                     </div>
                 </article>
             }
@@ -201,7 +208,7 @@
             {
                 <div class="no-selection">
                     <i class="bi bi-receipt-cutoff"></i>
-                    <p>Seleccione una orden para ver el ticket</p>
+                    <p>Select an order to view the ticket</p>
                 </div>
             }
         </div>
@@ -212,17 +219,17 @@
                 <thead>
                     <tr>
                         <th>ID</th>
-                        <th>CLIENTE</th>
-                        <th>TIPO</th>
-                        <th>ESTADO</th>
-                        <th>HORA</th>
+                        <th>CUSTOMER</th>
+                        <th>TYPE</th>
+                        <th>STATUS</th>
+                        <th>TIME</th>
                         <th class="text-right">TOTAL</th>
                     </tr>
                 </thead>
                 <tbody>
                     @if (isLoading)
                     {
-                        <tr><td colspan="6" class="text-center">Cargando órdenes...</td></tr>
+                        <tr><td colspan="6" class="text-center">Loading orders...</td></tr>
                     }
                     else if (orders.Any())
                     {
@@ -245,7 +252,7 @@
                     }
             else
             {
-                <tr><td colspan="6" class="text-center">No se encontraron órdenes.</td></tr>
+                <tr><td colspan="6" class="text-center">No orders found.</td></tr>
             }
         </tbody>
     </table>
@@ -373,6 +380,14 @@
         if (selectedOrder != null)
         {
             await JSRuntime.InvokeVoidAsync("open", $"/print/receipt/{selectedOrder.Id}", "_blank");
+        }
+    }
+
+    private void RecallOrder()
+    {
+        if (selectedOrder != null)
+        {
+            Navigation.NavigateTo($"/order/create/{selectedOrder.Id}");
         }
     }
 

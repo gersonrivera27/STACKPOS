@@ -32,17 +32,17 @@
         </div>
         
         <div class="edit-controls">
-            <span class="hint">@((isEditMode ? "Arrastra para reubicar" : "Toca una mesa para abrir"))</span>
-            <button class="btn-pill @(compactMode ? "active" : "")" @onclick="ToggleDensity" title="Alternar densidad">
+            <span class="hint">@((isEditMode ? "Drag to reposition" : "Tap a table to open"))</span>
+            <button class="btn-pill @(compactMode ? "active" : "")" @onclick="ToggleDensity" title="Toggle density">
                 <i class="bi bi-layout-sidebar-inset-reverse"></i>
-                @(compactMode ? "Compacto" : "Normal")
+                @(compactMode ? "Compact" : "Normal")
             </button>
             <label class="switch">
                 <input type="checkbox" @bind="isEditMode">
                 <span class="slider round"></span>
             </label>
-            <span class="mode-label">@(isEditMode ? "Modo Edición" : "Modo Operativo")</span>
-            <button class="btn-circle" title="Refrescar" @onclick="LoadTables">
+            <span class="mode-label">@(isEditMode ? "Edit Mode" : "Operational Mode")</span>
+            <button class="btn-circle" title="Refresh" @onclick="LoadTables">
                 <i class="bi bi-arrow-clockwise"></i>
             </button>
         </div>
@@ -52,7 +52,7 @@
     <div class="tables-map-area">
         @if (isLoading)
         {
-            <div class="loading">Cargando mesas...</div>
+            <div class="loading">Loading tables...</div>
         }
         else
         {
@@ -81,7 +81,7 @@
                     }
                     else if (!compactMode)
                     {
-                        <div class="table-empty">Libre</div>
+                        <div class="table-empty">Free</div>
                     }
                 </div>
             }
@@ -468,7 +468,7 @@
         }
         else
         {
-            // Ir a detalle de mesa con orden activa
+            // Go to table detail with active order
             Navigation.NavigateTo($"/tables/{table.Id}");
         }
     }

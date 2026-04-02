@@ -24,11 +24,11 @@
         <div class="order-info-center">
             @if (OrderId.HasValue)
             {
-                <span class="order-title editing-badge">EDITANDO ORDEN #@OrderId</span>
+                <span class="order-title editing-badge">EDITING ORDER #@OrderId</span>
             }
             else
             {
-                <span class="order-title">LÍNEA @PhoneLine - @GetOrderTypeLabel().ToUpper()</span>
+                <span class="order-title">LINE @PhoneLine - @GetOrderTypeLabel().ToUpper()</span>
             }
             @if (customer != null)
             {
@@ -37,7 +37,7 @@
         </div>
 
         <button class="btn-close-order" @onclick="CancelOrder">
-            <i class="bi bi-x-lg"></i> SALIR
+            <i class="bi bi-x-lg"></i> EXIT
         </button>
     </div>
 
@@ -59,7 +59,7 @@
             <div class="products-grid">
                 @if (isLoadingProducts)
                 {
-                    <p style="color: white; padding: 20px;">Cargando...</p>
+                    <p style="color: white; padding: 20px;">Loading...</p>
                 }
                 else if (filteredProducts.Any())
                 {
@@ -88,7 +88,7 @@
                         <tr>
                             <th class="col-qty">#</th>
                             <th class="col-product">DESC</th>
-                            <th class="col-cost">IMP</th>
+                            <th class="col-cost">PRINT</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -128,16 +128,16 @@
             <!-- Item Action Buttons -->
             <div class="item-actions">
                 <button class="action-btn" @onclick="() => { if(selectedCartItem != null) IncreaseQuantity(selectedCartItem); }">
-                    <i class="bi bi-plus-lg"></i> AGREGAR
+                    <i class="bi bi-plus-lg"></i> ADD
                 </button>
                 <button class="action-btn" @onclick="() => { if(selectedCartItem != null) DecreaseQuantity(selectedCartItem); }">
-                    <i class="bi bi-dash-lg"></i> QUITAR
+                    <i class="bi bi-dash-lg"></i> REMOVE
                 </button>
                 <button class="action-btn" @onclick="() => { if(selectedCartItem != null) OpenCommentModal(selectedCartItem); }">
-                    <i class="bi bi-chat-left-text"></i> NOTA
+                    <i class="bi bi-chat-left-text"></i> NOTE
                 </button>
                 <button class="action-btn btn-delete" @onclick="() => { if(selectedCartItem != null) RemoveFromCart(selectedCartItem); }">
-                    <i class="bi bi-trash"></i> BORRAR
+                    <i class="bi bi-trash"></i> DELETE
                 </button>
             </div>
 
@@ -149,11 +149,11 @@
                 if (added.Any() || removed.Any() || modified.Any())
                 {
                     <div class="diff-panel">
-                        <div class="diff-title">Cambios para esta orden</div>
+                        <div class="diff-title">Changes for this order</div>
                         @if (added.Any())
                         {
                             <div class="diff-section add">
-                                <div class="diff-label">Añadidos</div>
+                                <div class="diff-label">Added</div>
                                 @foreach (var a in added)
                                 {
                                     <div class="diff-row">+ @a.Quantity x @a.ProductName @if(!string.IsNullOrEmpty(a.SpecialInstructions)){<span class="note">(@a.SpecialInstructions)</span>}</div>
@@ -163,13 +163,13 @@
                         @if (modified.Any())
                         {
                             <div class="diff-section mod">
-                                <div class="diff-label">Modificados</div>
+                                <div class="diff-label">Modified</div>
                                 @foreach (var m in modified)
                                 {
                                     <div class="diff-row">~ @m.New.Quantity x @m.New.ProductName
-                                        @if(m.Old.Quantity != m.New.Quantity){<span class="note">(antes @m.Old.Quantity)</span>}
+                                        @if(m.Old.Quantity != m.New.Quantity){<span class="note">(before @m.Old.Quantity)</span>}
                                         @if(m.Old.SpecialInstructions != m.New.SpecialInstructions){
-                                            <span class="note">nota: @m.New.SpecialInstructions</span>
+                                            <span class="note">note: @m.New.SpecialInstructions</span>
                                         }
                                     </div>
                                 }
@@ -178,7 +178,7 @@
                         @if (removed.Any())
                         {
                             <div class="diff-section del">
-                                <div class="diff-label">Eliminados</div>
+                                <div class="diff-label">Removed</div>
                                 @foreach (var r in removed)
                                 {
                                     <div class="diff-row">- @r.Quantity x @r.ProductName @if(!string.IsNullOrEmpty(r.SpecialInstructions)){<span class="note">(@r.SpecialInstructions)</span>}</div>
@@ -203,12 +203,12 @@
 
             <!-- Final Action Buttons -->
             <div class="final-actions">
-                <button class="btn-clear" @onclick="ClearCart">CANCELAR</button>
+                <button class="btn-clear" @onclick="ClearCart">CANCEL</button>
                 <button class="btn-kitchen" @onclick="SendToKitchen" disabled="@isSubmitting">
-                    @(OrderId.HasValue ? "ACTUALIZAR COCINA" : "ENVIAR A COCINA")
+                    @(OrderId.HasValue ? "UPDATE KITCHEN" : "SEND TO KITCHEN")
                 </button>
                 <button class="btn-confirm" @onclick="ConfirmOrder" disabled="@isSubmitting">
-                    CONFIRMAR Y PAGAR
+                    CONFIRM & PAY
                 </button>
             </div>
             
@@ -251,11 +251,11 @@
     <div class="modal-overlay" @onclick="CloseCommentModal">
         <div class="modal-content" @onclick:stopPropagation="true">
             <div class="modal-header">
-                <h3>Modificar: @editingCartItem.ProductName</h3>
+                <h3>Edit: @editingCartItem.ProductName</h3>
                 <button class="modal-close" @onclick="CloseCommentModal">✕</button>
             </div>
             <div class="modal-body">
-                <p class="modal-hint">Agrega instrucciones especiales (una por línea):</p>
+                <p class="modal-hint">Add special instructions (one per line):</p>
                 
                 <!-- Modifiers -->
                 <div class="modifiers-list">
@@ -271,12 +271,12 @@
 
                 <textarea class="comment-textarea" 
                           @bind="tempComment" 
-                          placeholder="Ejemplo:&#10;Sin pepinillos&#10;Extra queso&#10;Bien cocido" 
+                          placeholder="Example:&#10;No pickles&#10;Extra cheese&#10;Well done" 
                           rows="8"></textarea>
             </div>
             <div class="modal-footer">
-                <button class="btn-modal-cancel" @onclick="CloseCommentModal">Cancelar</button>
-                <button class="btn-modal-save" @onclick="SaveComment">Guardar</button>
+                <button class="btn-modal-cancel" @onclick="CloseCommentModal">Cancel</button>
+                <button class="btn-modal-save" @onclick="SaveComment">Save</button>
             </div>
         </div>
     </div>
@@ -385,7 +385,7 @@
 
                 if (customer == null)
                 {
-                    errorMessage = "Cliente no encontrado";
+                    errorMessage = "Customer not found";
                     Logger.LogWarning("Cliente {CustomerId} no encontrado", CustomerId);
                     return;
                 }
@@ -421,11 +421,24 @@
                     if (existing.TableId.HasValue)
                         TableId = existing.TableId;
 
+                    // When recalled from OrderHistory (CustomerId == 0),
+                    // restore the real customer name/phone from the saved order.
+                    if (CustomerId == 0 && !string.IsNullOrEmpty(existing.CustomerName))
+                    {
+                        customer = new Customer
+                        {
+                            Id = 0,
+                            Name = existing.CustomerName,
+                            Phone = existing.CustomerPhone ?? "",
+                            AddressLine1 = existing.CustomerAddress ?? "Local"
+                        };
+                    }
+
                     cart = existing.Items.Select(i => new CartItem
                     {
                         OrderItemId = i.Id,
                         ProductId = i.ProductId,
-                        ProductName = i.ProductName ?? $"Producto {i.ProductId}",
+                        ProductName = i.ProductName ?? $"Product {i.ProductId}",
                         UnitPrice = i.UnitPrice,
                         Quantity = i.Quantity,
                         SpecialInstructions = i.SpecialInstructions,
@@ -439,7 +452,7 @@
         catch (Exception ex)
         {
              Logger.LogError(ex, "Error cargando datos");
-            errorMessage = $"Error al cargar datos: {ex.Message}";
+            errorMessage = $"Error loading data: {ex.Message}";
         }
     }
     
@@ -447,13 +460,13 @@
     
     private string GetOrderTypeLabel()
     {
-        if (TableId.HasValue) return $"MESA #{TableId}"; 
+        if (TableId.HasValue) return $"TABLE #{TableId}"; 
         
         return OrderTypeStr.ToLower() switch
         {
             "delivery" => "Delivery",
-            "takeout" => "Para Llevar",
-            "dine_in" => "Comer Aqui",
+            "takeout" => "Takeout",
+            "dine_in" => "Dine In",
             _ => OrderTypeStr
         };
     }
@@ -462,13 +475,13 @@
     {
         if (!cart.Any())
         {
-            errorMessage = "El carrito está vacío!";
+            errorMessage = "Cart is empty!";
             return;
         }
 
         if (customer == null)
         {
-            errorMessage = "Cliente no encontrado";
+            errorMessage = "Customer not found";
             return;
         }
 
@@ -489,7 +502,7 @@
                 var updated = await ApiService.UpdateOrderItemsAsync(OrderId.Value, update);
                 if (updated == null)
                 {
-                    errorMessage = "No se pudo actualizar la orden.";
+                    errorMessage = "Could not update the order.";
                     return;
                 }
                 targetOrderId = updated.Id;
@@ -518,7 +531,7 @@
                 var createdOrder = await ApiService.CreateOrderAsync(orderData);
                 if (createdOrder == null)
                 {
-                    errorMessage = "Error al enviar a cocina. Por favor intenta de nuevo.";
+                    errorMessage = "Error sending to kitchen. Please try again.";
                     return;
                 }
                 targetOrderId = createdOrder.Id;
@@ -527,7 +540,7 @@
             }
 
             Logger.LogInformation("Orden enviada/actualizada: {OrderId}", targetOrderId);
-            successMessage = "Orden enviada a cocina";
+            successMessage = "Order sent to kitchen";
             StateHasChanged();
 
             await PrintKitchenTicket(targetOrderId);
@@ -540,7 +553,7 @@
                 var modified = GetModifiedItems().ToList();
                 if (added.Any() || removed.Any() || modified.Any())
                 {
-                    await PrintDiffTicket($"Mesa {TableId ?? 0} - Cambios", added, removed, modified);
+                    await PrintDiffTicket($"Table {TableId ?? 0} - Changes", added, removed, modified);
                 }
             }
 
@@ -566,13 +579,13 @@
     {
         if (!cart.Any())
         {
-            errorMessage = "El carrito está vacío!";
+            errorMessage = "Cart is empty!";
             return;
         }
 
         if (customer == null)
         {
-            errorMessage = "Cliente no encontrado";
+            errorMessage = "Customer not found";
             return;
         }
 
@@ -590,7 +603,7 @@
                 var updated = await ApiService.UpdateOrderItemsAsync(OrderId.Value, update);
                 if (updated == null)
                 {
-                    errorMessage = "No se pudo actualizar la orden.";
+                    errorMessage = "Could not update the order.";
                     return;
                 }
                 pendingOrderId = updated.Id;
@@ -628,7 +641,7 @@
                 }
                 else
                 {
-                    errorMessage = "Error al crear la orden. Por favor intenta de nuevo.";
+                    errorMessage = "Error creating the order. Please try again.";
                 }
             }
         }
@@ -689,11 +702,11 @@
                 // Mostrar mensaje de éxito con el cambio si aplica
                 if (paymentResponse.ChangeAmount > 0)
                 {
-                    successMessage = $"✓ Pago exitoso! Cambio: €{paymentResponse.ChangeAmount:F2}";
+                    successMessage = $"✓ Payment successful! Change: €{paymentResponse.ChangeAmount:F2}";
                 }
                 else
                 {
-                    successMessage = "✓ Pago exitoso!";
+                    successMessage = "✓ Payment successful!";
                 }
                 
                 StateHasChanged();
@@ -704,7 +717,7 @@
             }
             else
             {
-                errorMessage = "Error al procesar el pago. Por favor intenta de nuevo.";
+                errorMessage = "Error processing payment. Please try again.";
                 StateHasChanged();
             }
         }
@@ -1037,7 +1050,7 @@
         sb.Append($"<h3>{title}</h3><hr/>");
         if (added.Any())
         {
-            sb.Append("<div class='sect add'><strong>Añadidos</strong><br/>");
+            sb.Append("<div class='sect add'><strong>Added</strong><br/>");
             foreach (var a in added)
             {
                 sb.Append($"<div class='item'>+ {a.Quantity} x {a.ProductName}");
@@ -1048,19 +1061,19 @@
         }
         if (modified.Any())
         {
-            sb.Append("<div class='sect mod'><strong>Modificados</strong><br/>");
+            sb.Append("<div class='sect mod'><strong>Modified</strong><br/>");
             foreach (var m in modified)
             {
                 sb.Append($"<div class='item'>~ {m.New.Quantity} x {m.New.ProductName}");
-                if (m.Old.Quantity != m.New.Quantity) sb.Append($" <span class='note'>(antes {m.Old.Quantity})</span>");
-                if (m.Old.SpecialInstructions != m.New.SpecialInstructions) sb.Append($" <span class='note'>nota: {m.New.SpecialInstructions}</span>");
+                if (m.Old.Quantity != m.New.Quantity) sb.Append($" <span class='note'>(before {m.Old.Quantity})</span>");
+                if (m.Old.SpecialInstructions != m.New.SpecialInstructions) sb.Append($" <span class='note'>note: {m.New.SpecialInstructions}</span>");
                 sb.Append("</div>");
             }
             sb.Append("</div>");
         }
         if (removed.Any())
         {
-            sb.Append("<div class='sect del'><strong>Eliminados</strong><br/>");
+            sb.Append("<div class='sect del'><strong>Removed</strong><br/>");
             foreach (var r in removed)
             {
                 sb.Append($"<div class='item'>- {r.Quantity} x {r.ProductName}");
@@ -1069,7 +1082,7 @@
             }
             sb.Append("</div>");
         }
-        sb.Append("<hr/><div style='font-size:11px;color:#666;'>Generado automáticamente</div></body></html>");
+        sb.Append("<hr/><div style='font-size:11px;color:#666;'>Auto-generated</div></body></html>");
 
         var html = sb.ToString().Replace("`", "\\`");
         try

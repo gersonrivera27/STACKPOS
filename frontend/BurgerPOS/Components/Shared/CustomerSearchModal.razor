@@ -12,7 +12,7 @@
         <!-- 'large' para más ancho en búsqueda -->
         <div class="modal-content large" @onclick:stopPropagation="true">
             <div class="modal-header">
-                <h2><i class="bi bi-people-fill"></i> CLIENTES</h2>
+                <h2><i class="bi bi-people-fill"></i> CUSTOMERS</h2>
                 <button class="btn-close-modal" @onclick="Cancel" type="button"><i class="bi bi-x"></i></button>
             </div>
 
@@ -20,13 +20,13 @@
                 
                 <!-- Barra de Búsqueda -->
                 <div style="flex-shrink: 0; margin-bottom: 20px;">
-                    <label class="modal-label">Buscar por Teléfono o Nombre</label>
+                    <label class="modal-label">Search by Phone or Name</label>
                     <div style="position: relative;">
                         <input type="text" class="modal-input" 
                                value="@searchQuery"
                                @oninput="OnSearchQueryChanged"
                                @onfocus="OnSearchFocus"
-                               placeholder="Escribe para buscar..."
+                               placeholder="Type to search..."
                                autocomplete="off" 
                                style="padding-left: 40px;" />
                         <i class="bi bi-search" style="position: absolute; left: 12px; top: 12px; color: #95a5a6;"></i>
@@ -75,9 +75,9 @@
                     {
                         <div style="text-align: center; padding: 30px; color: #7f8c8d;">
                             <i class="bi bi-search" style="font-size: 3rem; opacity: 0.3;"></i>
-                            <p>No se encontraron clientes</p>
+                            <p>No customers found</p>
                             <button class="btn-modal btn-create" @onclick="ShowCreateForm" style="margin: 0 auto;">
-                                <i class="bi bi-person-plus-fill"></i> Crear Nuevo Cliente
+                                <i class="bi bi-person-plus-fill"></i> Create New Customer
                             </button>
                         </div>
                     }
@@ -88,10 +88,10 @@
                         <div style="background: #f8f9fa; border-radius: 8px; padding: 20px; border: 1px solid #e0e0e0;">
                             <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
                                 <h3 style="margin: 0; color: var(--success-color); font-size: 1.1rem;">
-                                    <i class="bi bi-check-circle-fill"></i> Cliente Seleccionado
+                                    <i class="bi bi-check-circle-fill"></i> Customer Selected
                                 </h3>
                                 <button class="btn-modal btn-secondary" style="padding: 5px 10px; font-size: 0.8rem;" @onclick="ClearSelection">
-                                    Cambiar
+                                    Change
                                 </button>
                             </div>
 
@@ -112,17 +112,17 @@
                             </div>
 
                             <div style="border-top: 1px dashed #ccc; padding-top: 20px;">
-                                <label class="modal-label">Tipo de Orden</label>
+                                <label class="modal-label">Order Type</label>
                                 <div class="payment-options" style="grid-template-columns: 1fr 1fr;">
                                     <button class="btn-payment-option @(orderType == "delivery" ? "active" : "")" 
                                             @onclick='() => orderType = "delivery"'>
                                         <i class="bi bi-bicycle" style="font-size: 2rem;"></i>
-                                        <span>Domicilio</span>
+                                        <span>Delivery</span>
                                     </button>
                                     <button class="btn-payment-option @(orderType == "takeout" ? "active" : "")" 
                                             @onclick='() => orderType = "takeout"'>
                                         <i class="bi bi-bag" style="font-size: 2rem;"></i>
-                                        <span>Para Llevar</span>
+                                        <span>Takeout</span>
                                     </button>
                                 </div>
                             </div>
@@ -134,20 +134,20 @@
                     {
                         <div style="padding: 0 10px;">
                             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                                <h3 style="margin: 0;">Nuevo Cliente</h3>
+                                <h3 style="margin: 0;">New Customer</h3>
                                 <button class="btn-modal btn-secondary" @onclick="HideCreateForm" style="padding: 5px 10px; font-size: 0.8rem;">
-                                    <i class="bi bi-arrow-left"></i> Volver
+                                    <i class="bi bi-arrow-left"></i> Back
                                 </button>
                             </div>
 
                             <div class="row" style="display: flex; gap: 15px;">
                                 <div class="modal-form-group" style="flex: 1;">
-                                    <label class="modal-label">Teléfono *</label>
+                                    <label class="modal-label">Phone *</label>
                                     <input type="tel" class="modal-input" @bind="newPhone" @bind:event="oninput" placeholder="087..." />
                                 </div>
                                 <div class="modal-form-group" style="flex: 1;">
-                                    <label class="modal-label">Nombre *</label>
-                                    <input type="text" class="modal-input" @bind="newName" @bind:event="oninput" placeholder="Nombre completo" />
+                                    <label class="modal-label">Name *</label>
+                                    <input type="text" class="modal-input" @bind="newName" @bind:event="oninput" placeholder="Full Name" />
                                 </div>
                             </div>
                             
@@ -156,7 +156,7 @@
                                 <div style="display: flex; gap: 10px;">
                                     <input type="text" class="modal-input" @bind="newEircode" @bind:event="oninput" placeholder="A92..." style="text-transform: uppercase;" />
                                     <button class="btn-modal btn-create" @onclick="SearchNewCustomerAddress" disabled="@isSearchingNewAddress">
-                                        @(isSearchingNewAddress ? "..." : "Buscar")
+                                        @(isSearchingNewAddress ? "..." : "Search")
                                     </button>
                                     @if (!string.IsNullOrEmpty(newEircode))
                                     {
@@ -172,14 +172,14 @@
                             </div>
 
                             <div class="modal-form-group">
-                                <label class="modal-label">Dirección</label>
-                                <input type="text" class="modal-input" @bind="newAddress" placeholder="Calle principal..." />
+                                <label class="modal-label">Address</label>
+                                <input type="text" class="modal-input" @bind="newAddress" placeholder="Main street..." />
                             </div>
 
                              <div class="row" style="display: flex; gap: 15px;">
                                 <div class="modal-form-group" style="flex: 1;">
-                                    <label class="modal-label">Ciudad</label>
-                                    <input type="text" class="modal-input" @bind="newCity" placeholder="Ciudad" />
+                                    <label class="modal-label">City</label>
+                                    <input type="text" class="modal-input" @bind="newCity" placeholder="City" />
                                 </div>
                                 <div class="modal-form-group" style="flex: 1;">
                                     <label class="modal-label">County</label>
@@ -200,14 +200,14 @@
             </div>
 
             <div class="modal-footer">
-                <button class="btn-modal btn-secondary" @onclick="Cancel">Cancelar</button>
+                <button class="btn-modal btn-secondary" @onclick="Cancel">Cancel</button>
                 
                 @if (showCreateForm)
                 {
                     <button class="btn-modal btn-create" @onclick="CreateAndContinue" disabled="@(!IsNewCustomerValid() || isSaving)">
                          @if(isSaving) { <span class="spinner-border spinner-border-sm"></span> }
                          else { <i class="bi bi-plus-lg"></i> }
-                        Crear Cliente
+                        Create Customer
                     </button>
                 }
                 else if (selectedCustomer != null)
@@ -405,12 +405,12 @@
             }
             else
             {
-                createErrorMessage = "Error al crear el cliente";
+                createErrorMessage = "Error creating the customer";
             }
         }
         catch (Exception ex)
         {
-            createErrorMessage = "Error al crear: " + ex.Message;
+            createErrorMessage = "Error creating: " + ex.Message;
         }
         finally
         {
@@ -436,7 +436,7 @@
     {
         if (string.IsNullOrWhiteSpace(newEircode))
         {
-            createErrorMessage = "Por favor ingresa un Eircode";
+            createErrorMessage = "Please enter an Eircode";
             StateHasChanged();
             return;
         }
@@ -480,7 +480,7 @@
         }
         catch (Exception)
         {
-            createErrorMessage = "Error al buscar la dirección. Por favor intenta de nuevo.";
+            createErrorMessage = "Error searching address. Please try again.";
             isSearchingNewAddress = false;
             StateHasChanged();
         }

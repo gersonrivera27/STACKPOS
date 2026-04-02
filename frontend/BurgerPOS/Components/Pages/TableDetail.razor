@@ -9,7 +9,7 @@
 <div class="table-detail">
     <div class="detail-header">
         <div>
-            <div class="eyebrow">Mesa</div>
+            <div class="eyebrow">Table</div>
             <div class="title">#@tableNumber</div>
             @if (order != null)
             {
@@ -18,11 +18,11 @@
             }
             else
             {
-                <span class="badge free">LIBRE</span>
+                <span class="badge free">FREE</span>
             }
         </div>
         <div class="actions">
-            <button class="btn ghost" @onclick="Back">← Mesas</button>
+            <button class="btn ghost" @onclick="Back">← Tables</button>
             <button class="btn ghost" @onclick="Reload">🔄</button>
         </div>
     </div>
@@ -32,23 +32,23 @@
             @if (order == null)
             {
                 <div class="empty">
-                    <p>No hay orden activa en esta mesa.</p>
-                    <button class="btn primary" @onclick="NewOrder">Nueva orden</button>
+                    <p>No active order at this table.</p>
+                    <button class="btn primary" @onclick="NewOrder">New Order</button>
                 </div>
             }
             else
             {
                 <div class="order-meta">
                     <div>
-                        <div class="muted">Cliente</div>
+                        <div class="muted">Customer</div>
                         <div class="value">@order.CustomerName</div>
                     </div>
                     <div>
-                        <div class="muted">Tipo</div>
+                        <div class="muted">Type</div>
                         <div class="value">@order.OrderType.ToUpper()</div>
                     </div>
                     <div>
-                        <div class="muted">Creada</div>
+                        <div class="muted">Created</div>
                         <div class="value">@order.CreatedAt.ToString("dd/MM HH:mm")</div>
                     </div>
                 </div>
@@ -71,13 +71,13 @@
                     }
                     else
                     {
-                        <div class="empty small">Sin items</div>
+                        <div class="empty small">No items</div>
                     }
                 </div>
 
                 <div class="totals">
                     <div class="row"><span>Subtotal</span><span>€@order.Subtotal.ToString("F2")</span></div>
-                    <div class="row"><span>Impuesto</span><span>€@order.Tax.ToString("F2")</span></div>
+                    <div class="row"><span>Tax</span><span>€@order.Tax.ToString("F2")</span></div>
                     <div class="row total"><span>Total</span><span>€@order.Total.ToString("F2")</span></div>
                 </div>
             }
@@ -86,14 +86,14 @@
         <div class="action-pane">
             @if (order != null)
             {
-                <button class="btn primary block" @onclick="AddItems">➕ Añadir items</button>
-                <button class="btn outline block" @onclick="OpenReceipt">🧾 Ver ticket</button>
-                <button class="btn success block" @onclick="OpenPayment" disabled="@(order == null)">💰 Cobrar</button>
-                <button class="btn ghost block" @onclick="FreeTable" disabled="@(order != null && !HasPayment(order))">Liberar mesa</button>
+                <button class="btn primary block" @onclick="AddItems">➕ Add Items</button>
+                <button class="btn outline block" @onclick="OpenReceipt">🧾 View Ticket</button>
+                <button class="btn success block" @onclick="OpenPayment" disabled="@(order == null)">💰 Charge</button>
+                <button class="btn ghost block" @onclick="FreeTable" disabled="@(order != null && !HasPayment(order))">Release Table</button>
             }
             else
             {
-                <button class="btn primary block" @onclick="NewOrder">Crear orden</button>
+                <button class="btn primary block" @onclick="NewOrder">Create Order</button>
             }
         </div>
     </div>
