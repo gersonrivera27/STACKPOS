@@ -92,7 +92,7 @@ jobs:
   # Job 3: Docker Build Verification
   # ============================================
   docker-build:
-    name: Docker Build
+    name: Docker Build & Scan
     runs-on: ubuntu-latest
     needs: [backend-tests, frontend-build]
 
@@ -104,3 +104,17 @@ jobs:
         run: |
           docker build -t burger-backend ./backend
           docker build -t burger-frontend -f frontend/BurgerPOS/Dockerfile ./frontend/BurgerPOS
+
+      - name: Scan backend image with Trivy
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: burger-backend
+          severity: HIGH,CRITICAL
+          exit-code: '0'   # por ahora solo reporta
+
+      - name: Scan frontend image with Trivy
+        uses: aquasecurity/trivy-action@master
+        with:
+          image-ref: burger-frontend
+          severity: HIGH,CRITICAL
+          exit-code: '0'
